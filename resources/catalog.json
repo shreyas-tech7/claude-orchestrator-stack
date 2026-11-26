@@ -1,0 +1,646 @@
+{
+  "name": "claude-orchestrator-stack catalog",
+  "version": "1.0.0",
+  "checked": "2026-11-26",
+  "profiles": {
+    "core": "Installed by default: the router, this stack's skills and agents, and the core tools below.",
+    "full": "Core plus the full tools below.",
+    "extra": "Never installed by a script. Install by hand when a project needs it."
+  },
+  "tools": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "kind": "plugin",
+      "profile": "core",
+      "url": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "use_when": "New feature, new build or hard bug. Plans small steps and tests each one.",
+      "install": {
+        "any": "claude plugin install superpowers@anthropic-plugin-directory -y"
+      },
+      "check": "claude plugin list --json lists an id that starts with superpowers@",
+      "cost": "free",
+      "notes": "Older Claude Code: superpowers@claude-plugins-official. Fallback marketplace: obra/superpowers-marketplace."
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "kind": "plugin",
+      "profile": "core",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "use_when": "Any code that gets written. /ponytail-review before a release, /ponytail-audit weekly.",
+      "install": {
+        "any": "claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail -y"
+      },
+      "check": "claude plugin list --json lists ponytail@ponytail",
+      "cost": "free",
+      "notes": "Writes a local cost row per task to ~/.config/ponytail/band/. Nothing leaves the machine unless you set its webhook."
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman",
+      "kind": "plugin",
+      "profile": "core",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "license": "Apache-2.0",
+      "use_when": "Progress messages and agent-to-agent text. /caveman off for docs, prompts and public text.",
+      "install": {
+        "any": "claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman -y"
+      },
+      "check": "claude plugin list --json lists caveman@caveman",
+      "cost": "free",
+      "notes": "On at every session start. The separate caveman CLI sends usage stats by default. This stack installs the plugin only."
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "kind": "cli",
+      "profile": "core",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "use_when": "Start of work on any old, large or unknown codebase. graphify update . then graphify query.",
+      "install": {
+        "any": "uv tool install graphifyy && graphify install"
+      },
+      "check": "graphify --help",
+      "cost": "free (a semantic pass over docs and images uses tokens once)",
+      "notes": "PyPI name is graphifyy with two y's. Needs Python 3.11.5 to 3.14."
+    },
+    {
+      "id": "skills-cli",
+      "name": "skills CLI",
+      "kind": "cli",
+      "profile": "core",
+      "url": "https://github.com/vercel-labs/skills",
+      "license": "MIT",
+      "use_when": "Install, list and update skill folders from GitHub repos.",
+      "install": {
+        "any": "runs through npx, nothing to install"
+      },
+      "check": "npx -y skills list",
+      "cost": "free",
+      "notes": "Non-interactive form: npx -y skills add <repo> --skill <name> -g -a claude-code -y. Pass -a claude-code or it may install to .agents/skills."
+    },
+    {
+      "id": "find-skills",
+      "name": "find-skills",
+      "kind": "skill",
+      "profile": "core",
+      "url": "https://github.com/vercel-labs/skills",
+      "license": "MIT",
+      "use_when": "A skill you need is missing. Vet what it finds before you install it.",
+      "install": {
+        "any": "npx -y skills add vercel-labs/skills --skill find-skills -g -a claude-code -y"
+      },
+      "check": "~/.claude/skills/find-skills/SKILL.md exists",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "security-audit",
+      "name": "security-audit (Cloudflare)",
+      "kind": "skill",
+      "profile": "core",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "license": "MIT",
+      "use_when": "Deep audit on request, for apps with sign-in, payments or personal data. Trigger: security audit this codebase.",
+      "install": {
+        "any": "npx -y skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g -a claude-code -y"
+      },
+      "check": "~/.claude/skills/security-audit/SKILL.md exists",
+      "cost": "free (heavy on tokens)",
+      "notes": "Zero confirmed findings does not mean safe. Read every needs_validation item. Run it again after fixes."
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "kind": "mcp",
+      "profile": "core",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "use_when": "Check a page in a real Chrome: screenshots, console, network, performance.",
+      "install": {
+        "macos_linux": "claude mcp add chrome-devtools --scope user -- npx -y chrome-devtools-mcp@latest",
+        "windows": "claude mcp add chrome-devtools --scope user -- cmd /c npx -y chrome-devtools-mcp@latest"
+      },
+      "check": "claude mcp get chrome-devtools",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "rtk",
+      "name": "rtk",
+      "kind": "cli",
+      "profile": "full",
+      "url": "https://github.com/rtk-ai/rtk",
+      "license": "Apache-2.0",
+      "use_when": "Always on after rtk init -g. Shrinks test, diff, log and build output before the model reads it.",
+      "install": {
+        "macos_linux": "brew install rtk (or the install script in its README), then rtk init -g",
+        "windows": "winget install rtk-ai.rtk, then rtk init -g"
+      },
+      "check": "rtk gain",
+      "cost": "free",
+      "notes": "Another project named rtk exists on crates.io. If rtk gain fails, you have the wrong one."
+    },
+    {
+      "id": "omniroute",
+      "name": "OmniRoute",
+      "kind": "cli",
+      "profile": "full",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "license": "MIT",
+      "use_when": "Usage limit hit mid-job (omniroute run claude --model auto), and free model calls for unattended scripts (hub .env only).",
+      "install": {
+        "any": "npm install -g omniroute"
+      },
+      "check": "omniroute doctor",
+      "cost": "free (bring your own free-tier provider keys)",
+      "notes": "Needs Node 22.22+ or 24+. Never run omniroute configure claude. Never set ANTHROPIC_BASE_URL in a shell profile. API-key and free-tier providers only."
+    },
+    {
+      "id": "anatomy",
+      "name": "anatomy",
+      "kind": "skill",
+      "profile": "full",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "license": "MIT",
+      "use_when": "/anatomy builds an interactive figure that explains a machine or an idea.",
+      "install": {
+        "any": "npx -y skills add wheresryan22/anatomy -g -a claude-code -y"
+      },
+      "check": "~/.claude/skills/anatomy/SKILL.md exists",
+      "cost": "free",
+      "notes": "About 20 minutes per build. Check where each number came from before you share it."
+    },
+    {
+      "id": "humanizer",
+      "name": "humanizer",
+      "kind": "skill",
+      "profile": "full",
+      "url": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "use_when": "/humanizer on any text a person will read.",
+      "install": {
+        "any": "npx -y skills add blader/humanizer -g -a claude-code -y"
+      },
+      "check": "~/.claude/skills/humanizer/SKILL.md exists",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "kind": "mcp",
+      "profile": "full",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "use_when": "Browser automation for UI test runs.",
+      "install": {
+        "macos_linux": "claude mcp add playwright --scope user -- npx -y @playwright/mcp@latest",
+        "windows": "claude mcp add playwright --scope user -- cmd /c npx -y @playwright/mcp@latest"
+      },
+      "check": "claude mcp get playwright",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "kind": "scanner",
+      "profile": "full",
+      "url": "https://github.com/semgrep/semgrep",
+      "license": "LGPL-2.1",
+      "use_when": "Code scan in vibe-security-check: semgrep scan --config p/default --metrics=off --quiet",
+      "install": {
+        "any": "uv tool install semgrep"
+      },
+      "check": "semgrep --version",
+      "cost": "free",
+      "notes": "Registry configs report rule metrics unless --metrics=off is set."
+    },
+    {
+      "id": "skill-scanner",
+      "name": "Cisco skill-scanner",
+      "kind": "scanner",
+      "profile": "full",
+      "url": "https://github.com/cisco-ai-defense/skill-scanner",
+      "license": "Apache-2.0",
+      "use_when": "Before you install a new skill: skill-scanner scan <folder>",
+      "install": {
+        "any": "uv tool install cisco-ai-skill-scanner"
+      },
+      "check": "skill-scanner --version",
+      "cost": "free for the static scan (--use-llm needs a key)",
+      "notes": "Best-effort. A clean scan does not prove a skill is safe."
+    },
+    {
+      "id": "mcp-scanner",
+      "name": "Cisco mcp-scanner",
+      "kind": "scanner",
+      "profile": "full",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "license": "Apache-2.0",
+      "use_when": "Before you trust a new MCP server: mcp-scanner --scan-known-configs --analyzers yara --format summary",
+      "install": {
+        "any": "uv tool install --python 3.13 cisco-ai-mcp-scanner"
+      },
+      "check": "mcp-scanner --help",
+      "cost": "free (YARA analyzer)",
+      "notes": ""
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "kind": "scanner",
+      "profile": "full",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "license": "MIT",
+      "use_when": "Secret scan in vibe-security-check: gitleaks git .",
+      "install": {
+        "macos_linux": "brew install gitleaks",
+        "windows": "binary from the releases page"
+      },
+      "check": "gitleaks version",
+      "cost": "free",
+      "notes": "Feature complete. The maintainer now ships security fixes only."
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "kind": "scanner",
+      "profile": "full",
+      "url": "https://github.com/google/osv-scanner",
+      "license": "Apache-2.0",
+      "use_when": "Dependency scan in vibe-security-check: osv-scanner scan source -r .",
+      "install": {
+        "macos_linux": "brew install osv-scanner",
+        "windows": "binary from the releases page",
+        "go": "go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest"
+      },
+      "check": "osv-scanner --version",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "kind": "runtime",
+      "profile": "extra",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "license": "MIT",
+      "use_when": "An always-on agent with schedules, messaging, subagents and sandboxed terminals. The runtime for the agent fleet.",
+      "install": {
+        "macos_linux": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash",
+        "windows": "iex (irm https://hermes-agent.nousresearch.com/install.ps1)"
+      },
+      "check": "hermes doctor",
+      "cost": "free software (model calls cost whatever your provider charges)",
+      "notes": "Run hermes setup to add providers. It can import settings from ~/.claude."
+    },
+    {
+      "id": "hermes-agent-self-evolution",
+      "name": "Hermes Agent Self-Evolution",
+      "kind": "improver",
+      "profile": "extra",
+      "url": "https://github.com/NousResearch/hermes-agent-self-evolution",
+      "license": "MIT",
+      "use_when": "Evolve Hermes skills with DSPy and GEPA behind test and size gates.",
+      "install": {
+        "any": "git clone the repo, then pip install -e \".[dev]\""
+      },
+      "check": "",
+      "cost": "paid API calls (its README estimates a few dollars per run). Use the free autoresearch-loop skill first.",
+      "notes": "Runs only with an explicit yes under the free-first rule."
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "kind": "workflow",
+      "profile": "extra",
+      "url": "https://github.com/n8n-io/n8n",
+      "license": "Sustainable Use License",
+      "use_when": "Triggers and webhooks for unattended workflows on the always-on server.",
+      "install": {
+        "docker": "docker run -d --name n8n --restart unless-stopped -p 127.0.0.1:5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+        "npx": "npx n8n"
+      },
+      "check": "open http://localhost:5678",
+      "cost": "free to self-host",
+      "notes": "Fair-code license. Read it before you offer n8n as a service to others."
+    },
+    {
+      "id": "cloudflared",
+      "name": "Cloudflare Tunnel (cloudflared)",
+      "kind": "tunnel",
+      "profile": "extra",
+      "url": "https://github.com/cloudflare/cloudflared",
+      "license": "Apache-2.0",
+      "use_when": "Reach a localhost service from the internet without opening a port.",
+      "install": {
+        "linux": "the official .deb or .rpm from the releases page",
+        "macos": "brew install cloudflared",
+        "windows": "the installer from the releases page"
+      },
+      "check": "cloudflared --version",
+      "cost": "free",
+      "notes": "Quick test: cloudflared tunnel --url http://localhost:5678. A fixed address needs cloudflared tunnel login (manual)."
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "kind": "router",
+      "profile": "extra",
+      "url": "https://github.com/BerriAI/litellm",
+      "license": "MIT",
+      "use_when": "Backup model router when OmniRoute does not fit.",
+      "install": {
+        "any": "see its README (Python package: litellm, proxy extra for the server)"
+      },
+      "check": "",
+      "cost": "free software",
+      "notes": ""
+    },
+    {
+      "id": "awesome-freellm-apis",
+      "name": "awesome-freellm-apis",
+      "kind": "list",
+      "profile": "extra",
+      "url": "https://github.com/open-free-llm-api/awesome-freellm-apis",
+      "license": "MIT",
+      "use_when": "Find free model API providers for OmniRoute.",
+      "install": {},
+      "check": "",
+      "cost": "free",
+      "notes": "OmniRoute also publishes its own free-tier catalog in its docs."
+    },
+    {
+      "id": "free-llm-api-resources",
+      "name": "free-llm-api-resources",
+      "kind": "list",
+      "profile": "extra",
+      "url": "https://github.com/cheahjs/free-llm-api-resources",
+      "license": "MIT",
+      "use_when": "A popular list of free and trial model APIs.",
+      "install": {},
+      "check": "",
+      "cost": "free",
+      "notes": "Could not be reached on 2026-11-26. Use awesome-freellm-apis until it is back.",
+      "status": "unreachable"
+    },
+    {
+      "id": "purplellama",
+      "name": "PurpleLlama (LlamaFirewall, Prompt Guard)",
+      "kind": "guard",
+      "profile": "extra",
+      "url": "https://github.com/meta-llama/PurpleLlama",
+      "license": "Mixed: MIT for some tools, Llama Community Licenses for the models",
+      "use_when": "Prompt injection and unsafe-output guards for agents that read untrusted content.",
+      "install": {
+        "any": "pip install llamafirewall"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": "Prompt Guard models on Hugging Face need you to accept Meta's license first (manual)."
+    },
+    {
+      "id": "prompt-injection-classifier",
+      "name": "deberta-v3-base-prompt-injection-v2",
+      "kind": "guard",
+      "profile": "extra",
+      "url": "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2",
+      "license": "Apache-2.0",
+      "use_when": "An open prompt injection classifier with no gate. Screen untrusted text before an agent reads it.",
+      "install": {
+        "any": "load it with the transformers library"
+      },
+      "check": "",
+      "cost": "free (runs locally)",
+      "notes": ""
+    },
+    {
+      "id": "garak",
+      "name": "garak",
+      "kind": "scanner",
+      "profile": "extra",
+      "url": "https://github.com/NVIDIA/garak",
+      "license": "Apache-2.0",
+      "use_when": "Red-team an LLM app you own for jailbreaks, leaks and injection.",
+      "install": {
+        "any": "pip install -U garak"
+      },
+      "check": "garak --help",
+      "cost": "free with a local model, paid with a metered API",
+      "notes": "Test only systems you own or may test."
+    },
+    {
+      "id": "crawl4ai",
+      "name": "crawl4ai",
+      "kind": "crawler",
+      "profile": "extra",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "license": "Apache-2.0",
+      "use_when": "Turn web pages into clean markdown for research agents.",
+      "install": {
+        "any": "pip install -U crawl4ai && crawl4ai-setup"
+      },
+      "check": "crawl4ai-doctor",
+      "cost": "free",
+      "notes": "Respect robots.txt and each site's terms."
+    },
+    {
+      "id": "searxng",
+      "name": "SearXNG",
+      "kind": "search",
+      "profile": "extra",
+      "url": "https://github.com/searxng/searxng",
+      "license": "AGPL-3.0",
+      "use_when": "Self-hosted web search for agents, with no search API bill.",
+      "install": {
+        "docker": "see the official container docs"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "postiz",
+      "name": "Postiz",
+      "kind": "scheduler",
+      "profile": "extra",
+      "url": "https://github.com/gitroomhq/postiz-app",
+      "license": "AGPL-3.0",
+      "use_when": "Self-hosted social media scheduler for a marketing agent. Drafts first, a person approves.",
+      "install": {
+        "docker": "see the official docker compose docs"
+      },
+      "check": "",
+      "cost": "free to self-host",
+      "notes": ""
+    },
+    {
+      "id": "marketingskills",
+      "name": "marketingskills",
+      "kind": "skills",
+      "profile": "extra",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "license": "MIT",
+      "use_when": "CRO, copywriting, SEO and launch skills for a marketing project.",
+      "install": {
+        "any": "npx -y skills add coreyhaines31/marketingskills -a claude-code -y (run inside the project)"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": "Install per project, not globally. It adds many skills."
+    },
+    {
+      "id": "ecc",
+      "name": "ECC",
+      "kind": "harness",
+      "profile": "extra",
+      "url": "https://github.com/affaan-m/ECC",
+      "license": "MIT",
+      "use_when": "A large agent harness with many agents, skills, hooks and rules.",
+      "install": {
+        "any": "npx ecc-universal@2.2.3 setup"
+      },
+      "check": "the ecc@ecc plugin shows in /plugin list",
+      "cost": "free (paid GitHub App tier for private repos)",
+      "notes": "Big and overlapping with this stack. Try it in a separate config folder (CLAUDE_CONFIG_DIR) before you mix it in."
+    },
+    {
+      "id": "awesome-agent-skills",
+      "name": "awesome-agent-skills",
+      "kind": "list",
+      "profile": "extra",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "license": "MIT",
+      "use_when": "Browse community skills. Vet each one before you install it.",
+      "install": {},
+      "check": "",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "anthropic-skills",
+      "name": "Anthropic skills",
+      "kind": "skills",
+      "profile": "extra",
+      "url": "https://github.com/anthropics/skills",
+      "license": "see each skill",
+      "use_when": "Official example skills, including skill-creator for writing and testing new skills.",
+      "install": {
+        "any": "npx -y skills add anthropics/skills --skill skill-creator -g -a claude-code -y"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "ghidramcp",
+      "name": "GhidraMCP",
+      "kind": "mcp",
+      "profile": "extra",
+      "url": "https://github.com/LaurieWired/GhidraMCP",
+      "license": "Apache-2.0",
+      "use_when": "Reverse engineering practice with Ghidra and an agent, for security learning.",
+      "install": {
+        "any": "see its README (needs Ghidra)"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": "Only analyze software you own or may analyze."
+    },
+    {
+      "id": "autoresearch",
+      "name": "autoresearch",
+      "kind": "pattern",
+      "profile": "extra",
+      "url": "https://github.com/karpathy/autoresearch",
+      "license": "MIT",
+      "use_when": "The original program, candidate and judge loop that the autoresearch-loop skill follows.",
+      "install": {},
+      "check": "",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "be-ambitious",
+      "name": "be-ambitious",
+      "kind": "skill",
+      "profile": "extra",
+      "url": "https://github.com/robonuggets/be-ambitious",
+      "license": "MIT",
+      "use_when": "A fuller version of the ambition skill, built from the same article.",
+      "install": {
+        "any": "npx -y skills add robonuggets/be-ambitious -g -a claude-code -y"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": ""
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "kind": "connector",
+      "profile": "extra",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "license": "AGPL-3.0 for the server, see the repo",
+      "use_when": "Hosted scraping and crawling with a free tier.",
+      "install": {
+        "any": "needs a free API key, so it is always a manual step"
+      },
+      "check": "",
+      "cost": "free tier with a key",
+      "notes": ""
+    },
+    {
+      "id": "sentinel",
+      "name": "SENTINEL",
+      "kind": "skill",
+      "profile": "extra",
+      "url": "https://github.com/shreyas-tech7/sentinel",
+      "license": "MIT",
+      "use_when": "Deep security audit in Claude chat: upload its skill/ folder as a zip. Also a standard-library static scanner.",
+      "install": {
+        "any": "zip the skill/ folder and upload it to the Claude app"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": "Its skill is also named security-audit. Do not install it next to the Cloudflare skill in ~/.claude/skills."
+    },
+    {
+      "id": "free-agent-fleet",
+      "name": "free-agent-fleet",
+      "kind": "reference",
+      "profile": "extra",
+      "url": "https://github.com/shreyas-tech7/free-agent-fleet",
+      "license": "MIT",
+      "use_when": "A reference build of the agent fleet blueprint on Hermes Agent, free tiers only.",
+      "install": {
+        "linux": "see its README"
+      },
+      "check": "",
+      "cost": "free",
+      "notes": "Early stage. Runs end to end with a mock model and in dry-run mode."
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "kind": "prerequisite",
+      "profile": "core",
+      "url": "https://github.com/astral-sh/uv",
+      "license": "MIT or Apache-2.0",
+      "use_when": "Installs the Python tools (Graphify and the scanners) in isolated environments.",
+      "install": {
+        "macos_linux": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "windows": "powershell -ExecutionPolicy Bypass -c \"irm https://astral.sh/uv/install.ps1 | iex\""
+      },
+      "check": "uv --version",
+      "cost": "free",
+      "notes": ""
+    }
+  ]
+}

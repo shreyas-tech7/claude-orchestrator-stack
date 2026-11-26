@@ -1,0 +1,17 @@
+# Build output from the installers
+dist/
+
+# Personal words for scripts/privacy-scan.sh. Never publish this file.
+.privacy-denylist
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated
+graphify-out/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

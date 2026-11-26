@@ -1,0 +1,85 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    name: Repo checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Style, frontmatter and catalog
+        run: python3 scripts/check-repo.py
+      - name: Shell lint
+        run: shellcheck install/*.sh tests/*.sh scripts/*.sh
+      - name: PowerShell parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($file in Get-ChildItem -Recurse -Filter *.ps1 -File) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            foreach ($e in $errors) {
+              Write-Host "$($file.Name):$($e.Extent.StartLineNumber) $($e.Message)"
+              $bad++
+            }
+          }
+          if ($bad -gt 0) { exit 1 }
+      - name: Hub model client tests
+        run: python3 -m unittest discover -s templates/automation-hub/execution -p "test_*.py"
+      - name: Privacy scan
+        run: bash scripts/privacy-scan.sh
+      - name: Secret scan (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --redact --no-banner
+
+  bash-installer:
+    name: Installer (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Config step tests
+        run: bash tests/test_install_config.sh
+      - name: Config step tests with the macOS system bash (3.2)
+        if: runner.os == 'macOS'
+        run: /bin/bash tests/test_install_config.sh
+      - name: Full profile dry run
+        run: CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-dry" bash install/install.sh --profile full --dry-run
+
+  windows-installer:
+    name: Installer (windows-latest)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Config step tests (PowerShell 7)
+        shell: pwsh
+        run: ./tests/test_install_config.ps1
+      - name: Config step tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\test_install_config.ps1
+      - name: Full profile dry run
+        shell: pwsh
+        run: |
+          $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP 'claude-dry'
+          ./install/install.ps1 -Profile full -DryRun
+
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Linked repos and pages resolve
+        run: python3 scripts/check-links.py
