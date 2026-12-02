@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (2026-12-02)
+- Add the shared agent rules block to AGENTS.md, plus commands and a folder map.
+- Add PROJECT_CONTEXT.md, DECISIONS.md, RUNBOOK.md, .env.example and .gitattributes.
+- CI checks that the required files exist and that no .env file is committed.
+
 ## 1.0.0 (2026-11-26)
 - First public release.
 - Router block, TOOLKIT.md registry, 12 skills and 3 subagents.
