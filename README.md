@@ -109,6 +109,10 @@ docs/                   13 short guides, read in order
 resources/              catalog.json and the generated repos.md
 scripts/                repo checks, link check, privacy scan
 tests/                  installer tests for bash and PowerShell
+AGENTS.md               rules for AI agents, read first
+PROJECT_CONTEXT.md      short facts about this repo for agents
+DECISIONS.md            what we chose and why
+RUNBOOK.md              how to run the checks, release and roll back
 ```
 
 ## Docs

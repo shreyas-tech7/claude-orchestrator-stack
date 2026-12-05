@@ -1,6 +1,52 @@
 # AGENTS.md
 
 Instructions for AI agents. Part A sets up this stack on a machine. Part B is for agents that change this repo.
+Every agent reads this file before it does anything.
+Confirm with this first line in your reply: "Read AGENTS.md (version <date>)."
+
+AGENT-RULES START (version 2026-11-30)
+These are stand-in rules. The agents-kit installer replaces everything between the
+START and END lines with the current shared rules. Do not edit this block by hand.
+
+1. Do not ask questions. If something is not clear, write your assumption and continue.
+2. Do not stop until you have a deliverable result.
+3. Use free tools and free tiers only. Do not spend money.
+4. Skip any step that needs a key, a sign-in or a payment. List it under "Manual steps".
+5. Never commit secrets. Keys go in .env (git ignored). List every key in .env.example.
+6. Ask before you delete files, rewrite history or change anything you cannot undo.
+7. Write the least code that works. Test each step before the next step.
+8. Record each real choice (stack, service, data model) in DECISIONS.md.
+9. Keep README.md and PROJECT_CONTEXT.md true when setup or commands change.
+10. End with a plain recap: what works, what is left, Manual steps.
+AGENT-RULES END
+
+## Project notes
+
+Put rules that are only for this project below this line. The installer keeps them.
+
+- Read PROJECT_CONTEXT.md next, then DECISIONS.md.
+- This repo is a public install kit. It has no app to build and no server to run.
+
+### Commands
+- Repo checks (style, frontmatter, catalog): `python3 scripts/check-repo.py`
+- Installer tests (bash): `bash tests/test_install_config.sh`
+- Installer tests (PowerShell): `./tests/test_install_config.ps1`
+- Hub client tests: `python3 -m unittest discover -s templates/automation-hub/execution -p "test_*.py"`
+- Shell lint: `shellcheck install/*.sh tests/*.sh scripts/*.sh`
+- Privacy scan: `bash scripts/privacy-scan.sh`
+- Link check (needs network): `python3 scripts/check-links.py`
+- Dry run: `bash install/install.sh --profile full --dry-run`
+
+### Folder map
+- `global/`: files the installer copies into the Claude config folder. This is the product.
+- `install/`: installers and verify scripts for bash and PowerShell.
+- `tests/`: installer tests that use a temporary config folder.
+- `scripts/`: repo checks, link check and privacy scan.
+- `prompts/`: setup, cycle and by-hand prompts.
+- `templates/`: project templates, including the automation hub.
+- `resources/`: tool catalog (`catalog.json`) and the generated `repos.md`.
+- `docs/`: guides, numbered 01 to 13.
+- `.github/workflows/checks.yml`: CI.
 
 ## Rules for every agent
 - Do not ask questions. Do not stop without the deliverable.

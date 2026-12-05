@@ -17,6 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Required files exist
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md PROJECT_CONTEXT.md DECISIONS.md RUNBOOK.md .env.example .gitignore; do
+            if [ ! -f "$f" ]; then echo "Missing: $f"; missing=1; fi
+          done
+          grep -q '^@AGENTS.md' CLAUDE.md || { echo "CLAUDE.md must import @AGENTS.md"; missing=1; }
+          exit $missing
+      - name: No .env file committed
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "These env files are committed:"; echo "$bad"; exit 1; fi
+          echo "No env files committed."
       - name: Style, frontmatter and catalog
         run: python3 scripts/check-repo.py
       - name: Shell lint
