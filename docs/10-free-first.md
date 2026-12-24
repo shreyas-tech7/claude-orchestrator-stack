@@ -4,7 +4,7 @@ The rule: spend nothing unless you said yes to that one cost.
 
 ## What you pay for
 
-Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console API account. That is the only required cost. Every tool the installer adds is free and open source, or a free tier with no card.
+The framework works with any agent, including free and local ones, so it has no required cost. If you pick the Claude Code setup, you need a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console API account. Every tool the installer adds is free and open source, or a free tier with no card.
 
 ## Where money could leak, and the guard for each
 

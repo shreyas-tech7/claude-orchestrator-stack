@@ -12,9 +12,12 @@ Open an issue with:
 
 A tool joins the installer only when it is free, needs no key to install, and works on macOS, Linux and Windows. Everything else goes in the catalog as an extra.
 
+## Add an agent
+Link the tool's own docs for its instruction file and skill folder. Add a row to `docs/14-any-agent.md`, and add its name to `scripts/adopt.py` with a test when it needs a pointer file. Keep `framework/` free of vendor names.
+
 ## Change something
 1. Fork the repo and make a branch.
-2. Follow Part B of [AGENTS.md](AGENTS.md). It lists every check.
+2. Follow Part C of [AGENTS.md](AGENTS.md). It lists every check.
 3. Keep `install.sh` and `install.ps1` in step.
 4. Edit `resources/catalog.json`, then regenerate `resources/repos.md`.
 5. Add a line to `CHANGELOG.md`.

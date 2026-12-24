@@ -1,5 +1,7 @@
 # The router system
 
+This page covers the machine-wide router for Claude Code. Other agents get the same read order from the `AGENTS.md` block in each project (see [14-any-agent.md](14-any-agent.md)).
+
 The router decides what Claude Code reads, and in what order. Its goal is simple: know enough to act, read as little as possible.
 
 ## The four files
@@ -33,7 +35,7 @@ Run `/project-init` in a project. It:
 1. builds the Graphify map with `graphify update .` (local, free, no model calls),
 2. reads the manifests and CI files to find the real commands,
 3. writes `PROJECT_CONTEXT.md` from a fixed template,
-4. adds a pointer block to the project's `CLAUDE.md` between `PROJECT-CONTEXT` markers,
+4. adds a pointer block to the project's `AGENTS.md` between `PROJECT-CONTEXT` markers, and makes `CLAUDE.md` import it,
 5. adds `graphify-out/` to `.gitignore`.
 
 Keep PROJECT_CONTEXT.md honest and short. When the status changes, update the file. A stale context file is worse than none, because the next session trusts it.

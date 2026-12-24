@@ -1,24 +1,27 @@
 # How it works
 
-This stack turns Claude into a small team that you direct. You decide what gets built and what ships. The agents plan, build, test, review and report back. Three ideas carry the whole system.
+This stack turns AI agents into a small team that you direct. You decide what gets built and what ships. The agents plan, build, test, review and report back. Three ideas carry the whole system. The method behind them is on one page in [framework/README.md](../framework/README.md).
 
-## 1. Three surfaces, one loop
+## 1. Clear roles, one loop
 
-| Surface | Its job |
-|---|---|
-| Claude chat | Think. Brainstorm, research, decide, and write the prompt. |
-| Claude Code | Build. Code, tests, reviews, installs and deploys. |
-| Claude desktop app | Do what a terminal cannot: sign-ins in a browser, desktop apps, and connectors such as Gmail, Drive or Notion. |
-| Always-on server (optional) | Run jobs with nobody watching: schedules, webhooks, the agent fleet. |
+| Role | Its job | Examples |
+|---|---|---|
+| Planner | Think. Brainstorm, research, decide, and write the prompt. | Any chat assistant |
+| Lead engineer | Build. Code, tests, installs and deploys. | Codex, Cursor, Gemini CLI, OpenCode, Claude Code |
+| Operator | Do what a terminal cannot: sign-ins in a browser, desktop apps, and connectors for mail, files or notes. | An agent with a browser, a desktop assistant, or you |
+| Judge | Try to break the work before it ships. | A fresh session, best on another model family |
+| Always-on server (optional) | Run jobs with nobody watching: schedules, webhooks, the agent fleet. | Any small Linux machine |
 
-Each surface ends its run with a prompt for the next one. You paste it across, the next surface picks up where the last one stopped, and the loop repeats until the job is done.
+Each role ends its run with a prompt for the next one. You paste it across, the next role picks up where the last one stopped, and the loop repeats until the job is done.
 
 ```mermaid
 flowchart LR
-  A["Claude chat: think and write the prompt"] -->|prompt| B["Claude Code: build, test, review"]
-  B -->|"prompt for steps it cannot do"| C["Claude app: browser, desktop apps, connectors"]
+  A["Planner: think and write the prompt"] -->|prompt| B["Lead engineer: build and test"]
+  B -->|"prompt for steps it cannot do"| C["Operator: browser, desktop apps, connectors"]
   C -->|"prompt with what it finished"| B
-  B -->|"report and handover"| A
+  B -->|"work and evidence"| J["Judge: try to break it"]
+  J -->|"fail"| B
+  J -->|"pass"| A
   B -.->|"unattended jobs"| D["Always-on server: Hermes Agent, n8n, OmniRoute"]
 ```
 
@@ -26,7 +29,9 @@ The full loop, with an example, is in [02-workflow-cycle.md](02-workflow-cycle.m
 
 ## 2. Read less, know more
 
-Claude Code starts every session with no memory of your project. Left alone, it reads files to find its way around, and every file costs tokens. The router gives it a fixed read order instead:
+An agent starts every session with no memory of your project. Left alone, it reads files to find its way around, and every file costs tokens. `AGENTS.md` gives it a fixed read order instead: the rules, then `PROJECT_CONTEXT.md`, then only the files the task needs.
+
+The Claude Code setup adds a router for the whole machine:
 
 ```mermaid
 flowchart TD
@@ -51,6 +56,8 @@ An agent that stops to ask a question at 2 a.m. wastes the night. So every promp
 
 ## What gets installed where
 
+`scripts/adopt.py` writes only inside the project you name. See [14-any-agent.md](14-any-agent.md). The Claude Code installer writes these:
+
 | Place | What lands there |
 |---|---|
 | `~/.claude/CLAUDE.md` | The router block, between `TOOLKIT-ROUTER` markers. Your own rules outside the markers stay untouched. |
@@ -64,4 +71,4 @@ An agent that stops to ask a question at 2 a.m. wastes the night. So every promp
 
 ## What it costs
 
-Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console API account. Everything else in this stack is free. Paid options stay switched off until you say yes. See [10-free-first.md](10-free-first.md).
+The framework is free, and so is every tool the installer adds. Your agent may need its own plan. Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console API account. Paid options stay switched off until you say yes. See [10-free-first.md](10-free-first.md).

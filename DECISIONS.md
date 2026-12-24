@@ -18,6 +18,14 @@ Entry format:
 
 ---
 
+## D-002: One framework for every agent, with Claude Code as one adapter
+- Date: 2026-12-24
+- Status: Accepted
+- Decision: Put the working method in `framework/` as plain markdown with no vendor names. Add `scripts/adopt.py` to copy it into any project. Keep the Claude Code installer as a deeper setup for that one tool.
+- Why: `AGENTS.md` and `SKILL.md` are open formats that most coding agents read. The method should survive a change of tool.
+- Options we skipped: A separate installer per agent (too much to keep true). Adding every tool's pointer file to every project (clutter). Renaming the repo (it would break clone paths, and the owner should choose).
+- Undo cost: low. Revert the merge commit. Projects that adopted it keep working, because they hold their own copy.
+
 ## D-001: December 2026 cleanup
 - Date: 2026-12-02
 - Status: Accepted

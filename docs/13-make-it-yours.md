@@ -6,7 +6,10 @@ This stack is a starting point. Change it until it fits how you work.
 
 | You want to | Edit |
 |---|---|
-| Add your own standing rules | `~/.claude/CLAUDE.md`, above or below the router markers. The installer never touches that text. |
+| Add rules to one project, for any agent | The project's `AGENTS.md`, above or below the `AGENT-FRAMEWORK` markers. |
+| Change the framework for one project | `docs/agent-framework/` in that project. The script keeps your changes. |
+| Change the framework for good | `framework/` in your fork. |
+| Add your own standing rules in Claude Code | `~/.claude/CLAUDE.md`, above or below the router markers. The installer never touches that text. |
 | Change a router rule for good | `global/CLAUDE.md` in your fork, then run the installer again. |
 | Record a new tool | `~/.claude/TOOLKIT.md`. Add an entry with the same fields and a log line. |
 | Change a skill | The skill in your fork's `global/skills/`, then run the installer with `--force`. Your old copy goes to backups. |
@@ -30,6 +33,8 @@ bash ~/claude-orchestrator-stack/install/install.sh
 ```
 
 The installer updates the router block, installs new skills, and leaves your changed copies alone unless you pass `--force`. Read `CHANGELOG.md` for what changed.
+
+For a project that uses `adopt.py`, pull the repo and run the script again. It updates the block in `AGENTS.md`, adds new files, and lists each file it kept because yours differs. To take the new version of a kept file, move yours away first.
 
 ## Keep it lean
 

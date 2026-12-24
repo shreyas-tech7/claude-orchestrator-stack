@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (2026-12-02)
+## 1.1.0 (2026-12-24)
+- Add `framework/`: principles, roles, decision tree, working rules, quality bar, automation ladder, memory and seven templates. It works with any agent.
+- Add `scripts/adopt.py` with tests. It adds the framework to a project for Codex, Cursor, Copilot, Gemini CLI, OpenCode, Devin Desktop, Cline, Aider, Claude Code and others.
+- Add `docs/14-any-agent.md` and a setup prompt for any agent.
+- Prompts and skills no longer assume Claude. `project-init` writes its pointer to `AGENTS.md`.
+- The hub model client also speaks the OpenAI-compatible API, so it works with OpenAI, local servers and most gateways. Existing settings keep working.
+- Fix `scripts/privacy-scan.sh`: on Windows the denylist search could crash and still report "Nothing found". It now works there, and a failed search counts as a finding.
+- The repo check now finds broken links between files.
 - Add the shared agent rules block to AGENTS.md, plus commands and a folder map.
 - Add PROJECT_CONTEXT.md, DECISIONS.md, RUNBOOK.md, .env.example and .gitattributes.
 - CI checks that the required files exist and that no .env file is committed.

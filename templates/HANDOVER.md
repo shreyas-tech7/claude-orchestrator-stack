@@ -1,6 +1,6 @@
 # HANDOVER (date and time)
 
-<!-- Written by /handover when the usage limit hits. The next model reads this file and PROJECT_CONTEXT.md, then continues from Next steps. -->
+<!-- Written by the handover skill when a session must stop early. The next agent or model reads this file and PROJECT_CONTEXT.md, then continues from Next steps. -->
 
 ## Goal
 

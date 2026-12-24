@@ -12,7 +12,7 @@ Most security holes in AI-built apps come from five things: exposed secrets, mis
 | Need | Tool |
 |---|---|
 | Fast gate before every release | this skill |
-| Deep audit for apps with sign-in, personal data or payments, only on request | `security-audit` (cloudflare/security-audit-skill in Claude Code, the SENTINEL audit skill uploaded to the Claude app) |
+| Deep audit for apps with sign-in, personal data or payments, only on request | `security-audit` (cloudflare/security-audit-skill in a coding agent, or the SENTINEL audit skill in a chat app that accepts skills) |
 
 Run this skill first. It is cheaper and catches most holes. Run the deep audit after the fixes, when the app handles accounts, money or personal data.
 

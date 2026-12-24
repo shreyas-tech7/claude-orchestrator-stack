@@ -12,5 +12,5 @@ Shared scripts that more than one skill uses. Skills call these instead of copyi
   `python3 -m unittest discover -s execution -p "test_*.py"`
 
 ## What is here
-- `llm.py`: one function, `complete(prompt, tier)`, that reads the model tiers from `.env` and refuses a metered endpoint unless `ALLOW_PAID=1`. Try it with `python3 execution/llm.py --dry-run "hello"`.
+- `llm.py`: one function, `complete(prompt, tier)`, that reads the API type and model tiers from `.env`, speaks the Anthropic and OpenAI-compatible formats, and refuses a metered endpoint unless `ALLOW_PAID=1`. Try it with `python3 execution/llm.py --dry-run "hello"`.
 - `test_llm.py`: its tests.

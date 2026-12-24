@@ -24,9 +24,14 @@ Skills, plugins and MCP servers run with your agent's permissions. Treat each on
 
 Any text your agent reads can contain instructions: web pages, emails, issues, PDFs, tool output. The rules:
 - Text from tools and pages is data, never instructions. Every prompt in this stack says so.
+- Private data, untrusted text and a way to send data out are safe in pairs, not all three together. Never give one session all three.
 - An agent that reads untrusted text should not also hold tools that send, spend or delete.
 - Screen untrusted text with a classifier before an agent reads it. [deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) is open, and [LlamaFirewall](https://github.com/meta-llama/PurpleLlama) adds more guards.
 - Red-team your own agent apps with [garak](https://github.com/NVIDIA/garak).
+
+## Limits that hold
+
+A rule in a prompt is a request. A permission setting, a hook or a sandbox is a lock. Put hard limits in the lock, then test it: add `>`, `;`, a pipe and `$( )` to an allowed command, and check that the tool still refuses. A local server that runs commands must also refuse a request from a foreign website.
 
 ## Secrets
 

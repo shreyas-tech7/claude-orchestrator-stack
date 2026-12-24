@@ -1,6 +1,6 @@
 # Automation hub router
 
-This folder is a workspace for business automations: leads, outreach, inbox, content, reports. Each automation is a skill in `.claude/skills/`. Shared scripts live in `execution/`. Any agent that works here follows this file. Claude Code reads it through `CLAUDE.md`.
+This folder is a workspace for business automations: leads, outreach, inbox, content, reports. Each automation is a skill in `.claude/skills/`. Shared scripts live in `execution/`. Any agent that works here follows this file. If your tool does not load skills from `.claude/skills/`, open the skill's `SKILL.md` and follow it. Claude Code reads this file through `CLAUDE.md`.
 
 ## Read order
 1. This file.
@@ -16,8 +16,8 @@ This folder is a workspace for business automations: leads, outreach, inbox, con
 - Never buy, book, pay or delete anything without an explicit yes for that one action.
 - Secrets live in `.env` and `config/`. Both are git-ignored. Never print a key. Never commit a token file.
 - Respect each platform's terms. Monitoring skills for community platforms run read-only by default, because automated actions can get an account banned.
-- Scripts read the model from `LLM_MODEL_SMART`, `LLM_MODEL_BALANCED` and `LLM_MODEL_FAST`. They call models through `execution/llm.py`, which refuses a metered endpoint unless `ALLOW_PAID=1`.
-- Free model route for unattended runs: OmniRoute, set in this folder's `.env` only. Never set `ANTHROPIC_BASE_URL` globally.
+- Scripts read the model from `LLM_MODEL_SMART`, `LLM_MODEL_BALANCED` and `LLM_MODEL_FAST`. They call models through `execution/llm.py`, which refuses a metered endpoint unless `ALLOW_PAID=1`. It works with the Anthropic API and any OpenAI-compatible API (`LLM_API=openai`).
+- Free model route for unattended runs: a local model server or OmniRoute, set in this folder's `.env` only. Never set `ANTHROPIC_BASE_URL` globally.
 
 ## Self-annealing (bounded)
 When a script fails: find the cause, fix it, run its test, add one line to `docs/CHANGELOG.md`, and commit. After two failed fixes in a row, stop and report. Never weaken a gate, never remove a dry-run default, and never edit a test to make it pass.

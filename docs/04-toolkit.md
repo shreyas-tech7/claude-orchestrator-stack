@@ -1,6 +1,6 @@
 # The toolkit in plain words
 
-What each tool does and when you reach for it. Exact commands, checks and limits live in [global/TOOLKIT.md](../global/TOOLKIT.md). Every tool and resource, with links and licenses, is in [resources/repos.md](../resources/repos.md).
+The tools the Claude Code installer adds, what each one does and when you reach for it. For other agents, [14-any-agent.md](14-any-agent.md) lists the closest match. Exact commands, checks and limits live in [global/TOOLKIT.md](../global/TOOLKIT.md). Every tool and resource, with links and licenses, is in [resources/repos.md](../resources/repos.md).
 
 ## Core profile
 

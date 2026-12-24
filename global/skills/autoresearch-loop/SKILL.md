@@ -43,14 +43,14 @@ Batch size: 10 outputs per cycle by default. Score = number of passed checks acr
 6. **Stop** when the champion mean is perfect over 2 runs, or 3 cycles pass with no improvement, or the cycle cap in `program.md` is reached.
 
 ## Three ways to run it
-- **A. Interactive in Claude Code (free on the plan, default):** you are the loop. Use subagents for the batch (each generates outputs for part of the inputs) and a separate fresh subagent as the judge with only `evals.md` and the outputs. Run the code checks yourself.
-- **B. Unattended on an always-on machine (free):** scripts call an LLM through OmniRoute. Set in the project `.env` only: `ANTHROPIC_BASE_URL=http://localhost:20128`, `ANTHROPIC_API_KEY=<omniroute key or any placeholder>`, `LLM_MODEL_SMART=auto`, `LLM_MODEL_BALANCED=auto`. Never set `ANTHROPIC_BASE_URL` globally, or Claude Code itself moves off the plan. Trigger with cron, n8n or Hermes Agent.
+- **A. Interactive in your coding agent (no extra cost on a plan, default):** you are the loop. Use subagents, or separate sessions, for the batch (each generates outputs for part of the inputs) and a separate fresh subagent as the judge with only `evals.md` and the outputs. Run the code checks yourself.
+- **B. Unattended on an always-on machine (free):** scripts call a local model server, or a gateway such as OmniRoute. For OmniRoute, set in the project `.env` only: `ANTHROPIC_BASE_URL=http://localhost:20128`, `ANTHROPIC_API_KEY=<omniroute key or any placeholder>`, `LLM_MODEL_SMART=auto`, `LLM_MODEL_BALANCED=auto`. Never set `ANTHROPIC_BASE_URL` globally, or Claude Code itself moves off the plan. Trigger with cron, n8n or Hermes Agent.
 - **C. Paid loops (only with an explicit yes):** image generation or any metered API. Put a cycle cap and a cost estimate per cycle in `program.md`, log the real cost per cycle in `results.jsonl`, and stop at the cap. Never loop forever on a paid API.
 
 ## Free checks first
 For images, run code checks before any AI judge: OCR to check spelling and stray digits, pixel sampling to check the palette, image size and aspect ratio. Use them as a free first filter. Then let a judge confirm the flagged images and a small random sample of the rest. Layout rules (for example "one straight row") still need a vision judge.
 
-In Claude chat or the Claude app, where no scripts run, use mode A and run the checks yourself.
+In a chat app, where no scripts run, use mode A and run the checks yourself.
 
 ## Report at the end
 Starting score, final champion mean and its run scores, number of cycles, what changed between baseline and champion (a short diff), cost (zero unless a paid path ran), and the champion prompt in full.

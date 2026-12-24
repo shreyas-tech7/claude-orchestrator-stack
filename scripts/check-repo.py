@@ -10,6 +10,7 @@ Checks:
   2. Skills and agents: valid frontmatter. Skills packaged for the Claude app use only upload-safe keys.
   3. Catalog: valid JSON, required fields, unique ids.
   4. resources/repos.md matches the catalog.
+  5. Links between files in this repo point to something that exists.
 """
 import json
 import os
@@ -80,6 +81,18 @@ def check_style():
                 for word in BANNED:
                     if re.search(r"\b" + re.escape(word) + r"\b", lower):
                         errors.append("%s uses the filler word '%s'" % (where, word))
+    return errors
+
+
+def check_local_links():
+    errors = []
+    for path in files_with(".md"):
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        for number, line in prose_lines(text):
+            for target in re.findall(r"\]\(([^)\s#]+)", line):
+                if ":" not in target and not os.path.exists(os.path.join(os.path.dirname(path), target)):
+                    errors.append("%s:%d links to a missing file: %s" % (rel(path), number, target))
     return errors
 
 
@@ -240,6 +253,7 @@ def main(argv):
         return 0
     errors = []
     errors += check_style()
+    errors += check_local_links()
     errors += check_frontmatter()
     errors += check_catalog(catalog)
     expected = render_repos_md(catalog)

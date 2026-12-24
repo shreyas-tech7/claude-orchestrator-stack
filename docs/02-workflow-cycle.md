@@ -1,6 +1,8 @@
 # The workflow cycle
 
-You act as the product manager. Claude chat is your thinking partner, Claude Code is your builder, and the Claude desktop app is your assistant with a browser and your accounts. Prompts carry the work between them.
+You act as the product manager. A chat assistant is your planner, a coding agent is your lead engineer, and an agent with a browser is your operator. Prompts carry the work between them.
+
+The steps below name the Claude tools, because that is the setup the installer builds. Any other tool can take any role. [14-any-agent.md](14-any-agent.md) shows how to swap one in.
 
 ## The loop, step by step
 
@@ -8,7 +10,8 @@ You act as the product manager. Claude chat is your thinking partner, Claude Cod
 2. **Build in Claude Code.** Paste the prompt. Claude Code plans with Superpowers, writes code with Ponytail, reviews each change with the `code-reviewer` subagent, and tests with the `qa` subagent. It skips anything that needs a key or a sign-in and lists it.
 3. **Hand off to the Claude app.** When a step needs a browser where you are signed in, a desktop app or a connector, Claude Code ends with a prompt for the Claude app ([template](../prompts/cycle/code-to-app.md)).
 4. **Finish in the Claude app.** The app does those steps, asks you to approve anything that sends, pays, publishes or deletes, then writes a prompt back to Claude Code ([template](../prompts/cycle/app-to-code.md)).
-5. **Repeat** until the report says done. The final handover goes back to Claude chat as a short summary.
+5. **Judge.** Before you ship, a fresh session or another model tries to break the work against the [quality bar](../framework/quality-bar.md).
+6. **Repeat** until the report says done. The final handover goes back to Claude chat as a short summary.
 
 ## An example: a waitlist page
 

@@ -1,6 +1,6 @@
 # Outside check
 
-Judge finished work as a stranger would. Run it in a fresh session (or with the `code-reviewer` subagent for code), so the judge has not seen the work being made.
+Judge finished work as a stranger would. Run it in a fresh session (best on a model from another family, or with a review subagent for code), so the judge has not seen the work being made.
 
 ```text
 ROLE: You are an outside reviewer. You did not make this work. Judge only what is in front of you.

@@ -18,7 +18,7 @@ Every automation skill in this hub follows the same shape, so any agent can run 
 
 ## Model calls
 - Use `execution/llm.py` (or the same rules in your own client): the model comes from `LLM_MODEL_SMART`, `LLM_MODEL_BALANCED` or `LLM_MODEL_FAST`, and a metered endpoint is refused unless `ALLOW_PAID=1`.
-- For unattended runs, point the hub `.env` at OmniRoute. For interactive runs, let Claude Code do the thinking on your plan and keep scripts for the mechanical parts.
+- For unattended runs, point the hub `.env` at a local model server or OmniRoute. For interactive runs, let your coding agent do the thinking on your plan and keep scripts for the mechanical parts.
 
 ## Credentials
 - API keys: `.env`.

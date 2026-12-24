@@ -44,7 +44,7 @@ if ($PSVersionTable.PSEdition -eq 'Core' -and -not $IsWindows) {
   exit 1
 }
 
-$StackVersion = '1.0.0'
+$StackVersion = '1.1.0'
 $RepoDir = Split-Path -Parent $PSScriptRoot
 if ($env:CLAUDE_CONFIG_DIR) { $ClaudeDir = $env:CLAUDE_CONFIG_DIR } else { $ClaudeDir = Join-Path $HOME '.claude' }
 $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'

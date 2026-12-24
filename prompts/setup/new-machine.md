@@ -1,4 +1,6 @@
-# Setup prompt: new machine
+# Setup prompt: new machine (Claude Code)
+
+This one installs the full Claude Code toolkit. For any other agent, use [any-agent.md](any-agent.md).
 
 Open Claude Code in any folder and paste everything inside the block. It works on macOS, Linux, WSL and Windows. It runs the installer, checks the result, fixes what it can, and writes a report.
 

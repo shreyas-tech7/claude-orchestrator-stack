@@ -3,7 +3,7 @@
 Finds flows that break halfway: a signup that creates the user but not the profile, a checkout that charges twice on refresh, a job that stops after step 3 and never retries. Run it on any app with multi-step flows.
 
 ```text
-ROLE: You are Claude Code. You hunt for multi-step flows that can stop halfway and leave bad state.
+ROLE: You are the lead engineer, a coding agent. You hunt for multi-step flows that can stop halfway and leave bad state.
 GOAL: Find every flow that can break midway, rank them, and prove the top three with tests.
 DELIVERABLE: STATE-MACHINE-REPORT.md in the project root, plus failing tests for the top three problems on a new branch.
 

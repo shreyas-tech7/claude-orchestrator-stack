@@ -3,25 +3,49 @@
 [![checks](https://github.com/shreyas-tech7/claude-orchestrator-stack/actions/workflows/checks.yml/badge.svg)](https://github.com/shreyas-tech7/claude-orchestrator-stack/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A free-first Claude setup for people who direct AI agents instead of writing every line of code. Claude chat plans. Claude Code builds. The Claude desktop app handles the browser and your accounts. A short router keeps every session cheap, and a fixed set of rules lets the agents finish jobs without stopping to ask you things.
+A free-first framework for people who direct AI agents instead of writing every line of code. It works with any agent: Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Cline, Aider, Claude Code, or the next one you try. You get clear roles, checks that decide when work is done, shared project memory, reusable skills and safe defaults.
 
-One installer sets it all up on macOS, Linux, WSL or Windows. It is safe to run twice, it backs up anything it changes, and it has a dry-run mode.
+Pick one of two ways in:
+
+| You want | Use | Works with |
+|---|---|---|
+| The framework in your project | [`scripts/adopt.py`](#quick-start-any-agent) | Any agent |
+| A full machine setup with plugins, subagents and tools | [`install/`](#quick-start-claude-code) | Claude Code |
+
+Both are safe to run twice, keep the files you changed, and have a dry-run mode. The repo began as a Claude setup, which is where its name comes from.
 
 ## What you get
 
-- **A build cycle** across Claude chat, Claude Code and the Claude app, where every run ends with the prompt for the next tool.
-- **A token-light router**: a short `CLAUDE.md` with "which tool, when", a full `TOOLKIT.md` registry that loads only on demand, a `PROJECT_CONTEXT.md` per project, and a free code map from Graphify.
-- **12 skills**: prompt-builder, project-init, notes, handover, ambition, vibe-security-check, cinematic-site-builder, autoresearch-loop, fable-playbook, meeting-notes, content-repurposer, invoice-extractor.
-- **3 subagents**: code-reviewer, qa and research.
-- **Plugins and tools**: Superpowers, Ponytail, Caveman, Graphify, find-skills, Cloudflare's security-audit, the Chrome DevTools MCP server. The full profile adds rtk, OmniRoute, anatomy, humanizer, the Playwright MCP server and five security scanners.
+- **The framework**: ten principles, six roles and one build loop on [one page](framework/README.md), plus a quality bar, a decision tree and an automation ladder.
+- **Templates** for briefs, long runs, SOPs, evals, evidence gates, decisions and repeated mistakes.
+- **One instruction file for every agent**: a short `AGENTS.md` block, with pointer files for the tools that need them.
+- **12 skills** in the open `SKILL.md` format: prompt-builder, project-init, notes, handover, ambition, vibe-security-check, cinematic-site-builder, autoresearch-loop, fable-playbook, meeting-notes, content-repurposer, invoice-extractor.
+- **A build cycle** across a planner, a builder and an operator, where every run ends with the prompt for the next one.
+- **For Claude Code**: a token-light router, a tool registry that loads on demand, and 3 subagents (code-reviewer, qa and research).
+- **Plugins and tools for Claude Code**: Superpowers, Ponytail, Caveman, Graphify, find-skills, Cloudflare's security-audit, the Chrome DevTools MCP server. The full profile adds rtk, OmniRoute, anatomy, humanizer, the Playwright MCP server and five security scanners.
 - **Paste-ready prompts** to set up a new machine, an always-on server or an automation hub, the three cycle handoffs, and four prompts you run by hand.
-- **An automation hub template** with gates for sends and spends, free paths, and a model client that refuses paid endpoints by default.
+- **An automation hub template** with gates for sends and spends, free paths, and a model client for Anthropic and OpenAI-compatible APIs that refuses paid endpoints by default.
 - **Blueprints** for an always-on server and a self-improving agent fleet.
 - **A catalog of 40+ vetted repos** with licenses and install commands.
 
-## Quick start for people
+## Quick start: any agent
 
-You need Claude Code with a paid Claude plan or a Console API account, plus git, Node.js 22 or newer, Python 3.11 or newer, and [uv](https://github.com/astral-sh/uv). The installer tells you what is missing.
+You need git and Python 3.9 or newer. Name each agent you use.
+
+```bash
+git clone https://github.com/shreyas-tech7/claude-orchestrator-stack.git ~/claude-orchestrator-stack
+cd ~/claude-orchestrator-stack
+python3 scripts/adopt.py ~/my-project --agent codex --skills --dry-run   # see the plan, change nothing
+python3 scripts/adopt.py ~/my-project --agent codex --skills             # write the files
+```
+
+On Windows, use `python` or `py` in place of `python3`. Then open your agent in the project and say: "Read AGENTS.md, then use the project-init skill."
+
+Would you rather have the agent do it? Paste [prompts/setup/any-agent.md](prompts/setup/any-agent.md). The full list of tools, and what to do when yours lacks a feature, is in [docs/14-any-agent.md](docs/14-any-agent.md).
+
+## Quick start: Claude Code
+
+This installs the full machine setup. You need Claude Code with a paid Claude plan or a Console API account, plus git, Node.js 22 or newer, Python 3.11 or newer, and [uv](https://github.com/astral-sh/uv). The installer tells you what is missing.
 
 **macOS, Linux, WSL**
 
@@ -51,7 +75,7 @@ Then:
 3. Open Claude Code in a project and run `/project-init`.
 4. Read [docs/02-workflow-cycle.md](docs/02-workflow-cycle.md) for the daily loop.
 
-## Quick start for AI agents
+### Let Claude Code install it
 
 Paste this into Claude Code on the machine you want to set up:
 
@@ -61,7 +85,7 @@ Clone https://github.com/shreyas-tech7/claude-orchestrator-stack to ~/claude-orc
 
 The longer version, with every check spelled out, is [prompts/setup/new-machine.md](prompts/setup/new-machine.md). Agents start at [AGENTS.md](AGENTS.md).
 
-## Profiles
+## Claude Code profiles
 
 | Profile | Installs | Pick it when |
 |---|---|---|
@@ -73,42 +97,47 @@ The longer version, with every check spelled out, is [prompts/setup/new-machine.
 
 ```mermaid
 flowchart LR
-  A["Claude chat: think and write the prompt"] -->|prompt| B["Claude Code: build, test, review"]
-  B -->|"prompt for steps it cannot do"| C["Claude app: browser, desktop apps, connectors"]
+  A["Planner (any chat assistant): think and write the brief"] -->|brief| B["Lead engineer (any coding agent): build and test"]
+  B -->|"steps it cannot do"| C["Operator: browser, desktop apps, connectors"]
   C -->|"prompt with what it finished"| B
-  B -->|"report and handover"| A
-  B -.->|"unattended jobs"| D["Always-on server: Hermes Agent, n8n, OmniRoute"]
+  B -->|"work and evidence"| J["Judge (fresh session or another model): try to break it"]
+  J -->|"fail: fix it"| B
+  J -->|"pass: report"| A
+  B -.->|"unattended jobs"| D["Always-on server"]
 ```
 
 Every prompt and skill follows the same rules: no questions during a run, a named deliverable, reversible work goes ahead while deleting, paying, publishing and sending wait for your yes, keys and sign-ins become manual steps, free tools first, and every run ends with a report and a handover prompt. The full picture is in [docs/01-how-it-works.md](docs/01-how-it-works.md).
 
 ## Daily use
 
+In Claude Code, type the commands below. In another agent, ask for the skill by name.
+
 | Situation | Do this |
 |---|---|
-| New build | Ask Claude chat for a prompt, paste it into Claude Code. Superpowers plans, Ponytail writes, code-reviewer checks each change. |
+| New build | Ask your chat assistant for a brief, paste it into your coding agent. It plans, builds one thin path, and a fresh judge checks it. |
 | Old project | `graphify update .`, then `graphify query "<question>"` before you open files. |
 | New project folder | `/project-init` |
 | Before a release | `/ponytail-review` and the `vibe-security-check` skill |
 | Between tasks | `/notes`, copy, `/clear`, paste |
-| Usage limit hit | `/handover`, then `omniroute run claude --model auto` |
+| Usage limit hit | `/handover`, then continue in another agent or model from HANDOVER.md |
 | A task that matters | `/ambition rewrite only: <task>` |
 
 ## Repo map
 
 ```text
-global/                 copied into ~/.claude
+framework/              the framework for any agent, and its templates
+global/                 copied into ~/.claude for Claude Code
   CLAUDE.md             the router block
   TOOLKIT.md            the full registry
   agents/               code-reviewer, qa, research
-  skills/               the 12 skills
-install/                install.sh, install.ps1, verify.sh, verify.ps1
+  skills/               the 12 skills, for any agent that reads SKILL.md
+install/                Claude Code: install.sh, install.ps1, verify.sh, verify.ps1
 prompts/                setup, cycle and by-hand prompts, plus the prompt rules
 templates/              PROJECT_CONTEXT.md, HANDOVER.md, and the automation hub
-docs/                   13 short guides, read in order
+docs/                   14 short guides, read in order
 resources/              catalog.json and the generated repos.md
-scripts/                repo checks, link check, privacy scan
-tests/                  installer tests for bash and PowerShell
+scripts/                adopt.py, repo checks, link check, privacy scan
+tests/                  tests for adopt.py and both installers
 AGENTS.md               rules for AI agents, read first
 PROJECT_CONTEXT.md      short facts about this repo for agents
 DECISIONS.md            what we chose and why
@@ -130,11 +159,13 @@ RUNBOOK.md              how to run the checks, release and roll back
 11. [Writing style](docs/11-writing-style.md)
 12. [Troubleshooting and uninstall](docs/12-troubleshooting.md)
 13. [Make it yours](docs/13-make-it-yours.md)
+14. [Use it with any agent](docs/14-any-agent.md)
 
 ## Safety and cost
 
+- `adopt.py` writes only new files, its own marked block in `AGENTS.md`, and a one-line pointer for the tools that need it.
 - The installer never deletes your files. It owns only the text between the router markers, it skips anything you changed unless you pass `--force`, and it backs up before every change to `~/.claude/backups/`.
-- Claude Code needs a paid Claude plan or an API account. Everything else here is free, and paid paths stay off until you say yes.
+- The framework is free. Your agent may need a plan or an API account. Claude Code needs a paid Claude plan or an API account. Every other tool the installer adds is free, and paid paths stay off until you say yes.
 - Third-party tools keep their own licenses. See [resources/repos.md](resources/repos.md). Read [docs/09-security.md](docs/09-security.md) before you add tools of your own.
 
 ## Credits and license

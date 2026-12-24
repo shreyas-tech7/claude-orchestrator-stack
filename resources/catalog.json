@@ -1,6 +1,6 @@
 {
   "name": "claude-orchestrator-stack catalog",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "checked": "2026-11-26",
   "profiles": {
     "core": "Installed by default: the router, this stack's skills and agents, and the core tools below.",

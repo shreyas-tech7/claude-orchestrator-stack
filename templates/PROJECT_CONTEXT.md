@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT
 
-<!-- Keep this file under 80 lines. Facts only. No secrets, keys or personal data. The /project-init skill fills it in for you. -->
+<!-- Keep this file under 80 lines. Facts only. No secrets, keys or personal data. The project-init skill fills it in for you. -->
 
 ## What it is
 One or two sentences. Who uses it and for what.
@@ -22,13 +22,13 @@ Language, framework and version, database, auth, hosting.
 - `src/...`: what lives here
 
 ## Map
-Graphify report: `graphify-out/GRAPH_REPORT.md`. Rebuild: `graphify update .`. Ask: `graphify query "<question>"`.
+Optional. Graphify report: `graphify-out/GRAPH_REPORT.md`. Rebuild: `graphify update .`. Ask: `graphify query "<question>"`.
 
 ## Rules
 - Rules every session must follow in this project.
 
 ## Skills that fit
-- Toolkit skills and subagents that suit this project, and when to use them.
+- Skills and subagents that suit this project, and when to use them.
 
 ## Do not read
 node_modules/, dist/, build/, .next/, .vercel/, coverage/, graphify-out/cache/, lockfiles, vendored and generated folders.

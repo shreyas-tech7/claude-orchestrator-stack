@@ -12,7 +12,7 @@ automation-hub/
   CLAUDE.md              imports AGENTS.md for Claude Code
   PROJECT_CONTEXT.md     current state of the hub
   .env.example           model tiers, the free route, gates, service keys
-  .claude/skills/        one folder per automation, plus _template/
+  .claude/skills/        one folder per automation, plus _template/ (AGENTS.md points every agent here)
   execution/             shared scripts (llm.py and its tests)
   docs/
     SKILL_CONVENTIONS.md the shape every skill follows
@@ -41,6 +41,16 @@ LLM_MODEL_BALANCED=auto
 LLM_MODEL_FAST=auto
 ```
 
+For an OpenAI-compatible server, such as a local Ollama, LM Studio or llama.cpp server, set these instead:
+
+```bash
+LLM_API=openai
+OPENAI_BASE_URL=http://localhost:11434/v1
+LLM_MODEL_SMART=your-model
+LLM_MODEL_BALANCED=your-model
+LLM_MODEL_FAST=your-model
+```
+
 Set these in the hub `.env` only. Never in a shell profile, or every Claude Code session moves off your plan.
 
 Try it: `python3 execution/llm.py --dry-run "hello"` prints the request and sends nothing. The tests run with `python3 -m unittest discover -s execution -p "test_*.py"`.
@@ -50,7 +60,7 @@ Try it: `python3 execution/llm.py --dry-run "hello"` prints the request and send
 [SKILL_SLOTS.md](../templates/automation-hub/docs/SKILL_SLOTS.md) lists automations worth building, grouped into leads, outreach, inbox, content, research and shopping, each with its free path and its gate. Build one slot at a time:
 
 1. Copy `.claude/skills/_template/` to a new folder named after the skill.
-2. Ask Claude Code to fill it in, following SKILL_CONVENTIONS.md.
+2. Ask your agent to fill it in, following SKILL_CONVENTIONS.md.
 3. Run it with `--dry-run` until the output looks right.
 4. Add a CHANGELOG line, and mark the slot done.
 

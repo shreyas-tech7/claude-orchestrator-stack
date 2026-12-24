@@ -3,7 +3,7 @@
 Finds why GitHub checks are slow or flaky and proposes changes with numbers. Needs the GitHub CLI signed in (`gh auth login` is a manual step).
 
 ```text
-ROLE: You are Claude Code. You audit this repo's GitHub Actions.
+ROLE: You are the lead engineer, a coding agent. You audit this repo's GitHub Actions.
 GOAL: Cut CI time and flakiness without losing coverage.
 DELIVERABLE: CI-AUDIT.md in the project root, and a branch with the safe changes. Do not merge it.
 

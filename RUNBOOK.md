@@ -3,8 +3,9 @@
 This repo is an install kit. Nothing runs as a server.
 
 ## Start
-- Preview: `bash install/install.sh --profile full --dry-run`
-- Install: `bash install/install.sh --profile full`
+- Any agent, one project: `python3 scripts/adopt.py <project> --agent <tool> --skills --dry-run`, then again without `--dry-run`
+- Claude Code, preview: `bash install/install.sh --profile full --dry-run`
+- Claude Code, install: `bash install/install.sh --profile full`
 - Windows: `powershell -ExecutionPolicy Bypass -File install\install.ps1 -Profile full`
 
 ## Stop
@@ -16,12 +17,13 @@ Nothing keeps running after the installer ends.
 
 ## Release
 1. Add a line to `CHANGELOG.md`.
-2. Run every check in AGENTS.md Part B.
+2. Run every check in AGENTS.md Part C.
 3. Merge to main. CI must be green.
 4. Make a GitHub release by hand if you want a version tag.
 
 ## Roll back
 - Repo: revert the merge commit on main.
+- Project: `adopt.py` only adds text and files. Undo it with git.
 - Machine: the installer saves a backup before every change in the `backups` folder inside the Claude config folder. Copy the file you want back from there. See `docs/12-troubleshooting.md`.
 
 ## Rotate a key

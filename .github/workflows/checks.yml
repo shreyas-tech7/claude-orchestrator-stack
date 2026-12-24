@@ -48,6 +48,8 @@ jobs:
             }
           }
           if ($bad -gt 0) { exit 1 }
+      - name: Adopt script tests
+        run: python3 -m unittest discover -s tests -p "test_*.py"
       - name: Hub model client tests
         run: python3 -m unittest discover -s templates/automation-hub/execution -p "test_*.py"
       - name: Privacy scan
@@ -64,6 +66,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
+      - name: Adopt script tests
+        run: python3 -m unittest discover -s tests -p "test_*.py"
       - name: Config step tests
         run: bash tests/test_install_config.sh
       - name: Config step tests with the macOS system bash (3.2)
@@ -77,6 +81,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Adopt script tests
+        run: python -m unittest discover -s tests -p "test_*.py"
       - name: Config step tests (PowerShell 7)
         shell: pwsh
         run: ./tests/test_install_config.ps1

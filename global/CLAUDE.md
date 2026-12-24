@@ -29,7 +29,10 @@
 | Check a page in a real browser | `chrome-devtools` MCP. Use the `playwright` MCP for UI test runs. |
 
 ## Standing rules
-- Finish the whole job. A plan is not a deliverable. End with a plain recap: what changed, how you checked it, what is left.
+- Finish the whole job. A plan is not a deliverable. End with a plain recap: what changed, the commands you ran and their results, what you did not test, what is left.
+- Before a build, list each part and the check that proves it. Build one thin path from start to end, then widen it.
+- Never weaken a check. When the same fix fails twice, change the method. The builder does not grade its own work.
+- After a miss, add a test, a script or a rule, in that order, so it cannot happen again.
 - Do not ask questions while you work. Pick the most likely reading, write it under "Assumptions", and go.
 - Reversible changes inside the request: go ahead. Deleting files, paying, publishing, sending, or anything you cannot undo: stop and ask first.
 - Spend nothing. Use free tiers and free tools. A paid path runs only after an explicit yes.

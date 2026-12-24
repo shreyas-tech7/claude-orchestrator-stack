@@ -5,7 +5,7 @@
 
 set -o pipefail
 
-STACK_VERSION="1.0.0"
+STACK_VERSION="1.1.0"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 PROFILE="core"

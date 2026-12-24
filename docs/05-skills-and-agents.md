@@ -1,15 +1,15 @@
 # Skills and subagents
 
-A skill is a folder with a `SKILL.md` file that teaches Claude one job. A subagent is a separate Claude with its own context and tools, which the main session can send work to. This stack ships 12 skills and 3 subagents in [global/](../global).
+A skill is a folder with a `SKILL.md` file that teaches an agent one job. The format is open, and many agents load it. In the table, "Claude Code" means any coding agent, and "the Claude app" means any chat assistant that accepts skills. A subagent is a separate agent with its own context and tools, which the main session can send work to. This stack ships 12 skills and 3 subagents in [global/](../global).
 
 ## Skills
 
 | Skill | What it does | How to call it | Runs in |
 |---|---|---|---|
 | prompt-builder | Writes paste-ready prompts for the next tool in the cycle, with all the rules built in | "Build a prompt for Claude Code to ..." | Claude Code and the Claude app |
-| project-init | Writes PROJECT_CONTEXT.md, the CLAUDE.md pointer and the Graphify map | `/project-init` | Claude Code |
+| project-init | Writes PROJECT_CONTEXT.md, the AGENTS.md pointer and the Graphify map | `/project-init` | Claude Code |
 | notes | A 25-line note to carry a session across `/clear` | `/notes` | Claude Code |
-| handover | Writes HANDOVER.md when your usage limit hits, then points you to OmniRoute | `/handover` | Claude Code |
+| handover | Writes HANDOVER.md when your usage limit hits, so another agent or model can continue | `/handover` | Claude Code |
 | ambition | Raises a task with Altitude, Depth and Range before work starts | `/ambition rewrite only: <task>` | Claude Code and the Claude app |
 | vibe-security-check | A fast security gate for AI-built web apps: secrets, RLS, validation, packages, auth, rate limits, CORS, uploads | "Run vibe-security-check" | Claude Code and the Claude app |
 | cinematic-site-builder | Premium landing pages with no intake questions, checked and deployed free | "Build a landing page for ..." | Claude Code |
@@ -20,6 +20,8 @@ A skill is a folder with a `SKILL.md` file that teaches Claude one job. A subage
 | invoice-extractor | Invoices and receipts to CSV and JSON, with a math check | "Extract these invoices" | Claude Code |
 
 ## Subagents
+
+The files in `global/agents/` use the Claude Code format. In another tool, paste the text below the frontmatter into a fresh session.
 
 | Subagent | Job | Can edit files? |
 |---|---|---|

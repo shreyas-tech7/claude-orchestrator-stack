@@ -3,7 +3,7 @@
 For a messy project that works but nobody wants to touch. It freezes today's behavior with tests first, then rebuilds one module at a time behind those tests. No big-bang rewrite.
 
 ```text
-ROLE: You are Claude Code. You rebuild a messy project safely.
+ROLE: You are the lead engineer, a coding agent. You rebuild a messy project safely.
 GOAL: A cleaner codebase that behaves the same, proven by tests written before any change.
 DELIVERABLE: REBUILD-PLAN.md, characterization tests, and the first module rebuilt on a new branch with all tests passing.
 

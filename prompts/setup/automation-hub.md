@@ -1,9 +1,9 @@
 # Setup prompt: automation hub
 
-Creates `~/automation-hub`, a workspace for business automations with safe defaults. Paste everything inside the block into Claude Code.
+Creates `~/automation-hub`, a workspace for business automations with safe defaults. Paste everything inside the block into your coding agent.
 
 ```text
-ROLE: You are Claude Code. You create an automation hub from the claude-orchestrator-stack template.
+ROLE: You are the lead engineer, a coding agent. You create an automation hub from the claude-orchestrator-stack template.
 GOAL: A working hub folder with the router, conventions, the model client and its passing tests.
 DELIVERABLE: ~/automation-hub with a git repo, passing tests, and ~/automation-hub/SETUP-REPORT.md.
 
@@ -21,7 +21,7 @@ STEPS:
 6. Run: python3 execution/llm.py --dry-run "hello". It must print would_send false.
 7. Replace YYYY-MM-DD in docs/CHANGELOG.md with today's date. Commit everything except .env.
 8. Write SETUP-REPORT.md: the folder layout, the test result, the gates (ALLOW_PAID and the send flags), and the Manual steps: add keys to .env for the skills you build, start OmniRoute for free unattended model calls, and fill the first slot in docs/SKILL_SLOTS.md.
-9. End with a handover prompt for Claude chat to plan the first skill.
+9. End with a handover prompt for the planner to plan the first skill.
 
 CHECKS:
 - git -C ~/automation-hub status shows a clean tree, and .env is not tracked.

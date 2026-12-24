@@ -1,12 +1,12 @@
 ---
 name: notes
-description: Writes a short handoff note of the current session so the user can run /clear and continue with a fresh context. Use between tasks, before /clear, or when the user types /notes.
+description: Writes a short handoff note of the current session so the user can start a fresh session and continue. Use between tasks, before /clear, or when the user types /notes or asks for session notes.
 disable-model-invocation: true
 ---
 
 # Notes
 
-Write one note the user can copy, run `/clear`, and paste back in. The new session must be able to continue from the note alone.
+Write one note the user can copy and paste into a fresh session (`/clear` in Claude Code). The new session must be able to continue from the note alone.
 
 ## Rules
 - 25 lines or fewer.
@@ -30,4 +30,4 @@ Read first: PROJECT_CONTEXT.md, <other paths>
 Checks: <commands that prove the current state>
 ```
 
-After the block, write one line: "Copy the note, run /clear, then paste it." When the user continues the same long task, suggest `/compact` instead of `/clear`.
+After the block, write one line: "Copy the note, start a new session, then paste it." In Claude Code, name `/clear`. When the user continues the same long task there, suggest `/compact` instead.

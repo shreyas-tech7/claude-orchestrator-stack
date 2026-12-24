@@ -105,7 +105,7 @@ These live in `~/.claude/skills/` and `~/.claude/agents/`. Source: the `global/`
 
 | Name | Kind | Use when |
 |---|---|---|
-| project-init | skill | A project has no PROJECT_CONTEXT.md, or you open an old repo. Writes PROJECT_CONTEXT.md, the CLAUDE.md pointer and the Graphify map. |
+| project-init | skill | A project has no PROJECT_CONTEXT.md, or you open an old repo. Writes PROJECT_CONTEXT.md, the AGENTS.md pointer and the Graphify map. |
 | notes | skill | Between tasks. `/notes`, copy, `/clear`, paste. |
 | handover | skill | Usage limit hit. Writes HANDOVER.md, then you run OmniRoute. |
 | ambition | skill | A one-line task that matters. `/ambition rewrite only: <task>`. |

@@ -36,7 +36,14 @@ report "IP addresses" "$(search '([0-9]{1,3}\.){3}[0-9]{1,3}' '127\.0\.0\.1|0\.0
 if [ -f "$DENY" ]; then
   words="$(grep -vE '^\s*(#|$)' "$DENY")"
   if [ -n "$words" ]; then
-    report "Words from .privacy-denylist" "$(grep -rIniF --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist --exclude=.privacy-denylist -f <(printf '%s\n' "$words") "$ROOT" 2>/dev/null | head -40)"
+    # One joined regex: the grep in Git for Windows crashes on -i with several patterns.
+    pattern="$(printf '%s\n' "$words" | tr -d '\r' | sed 's/[][\\.*^$+?(){}|]/\\&/g' | paste -sd '|' -)"
+    hits="$(grep -rIniE --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist --exclude=.privacy-denylist "$pattern" "$ROOT" 2>/dev/null)"
+    if [ $? -gt 1 ]; then
+      echo "The denylist search failed, so this scan is not complete."
+      FOUND=$((FOUND + 1))
+    fi
+    report "Words from .privacy-denylist" "$(printf '%s' "$hits" | head -40)"
   fi
 else
   echo "Tip: add personal words to $DENY (git-ignored) for a deeper scan."

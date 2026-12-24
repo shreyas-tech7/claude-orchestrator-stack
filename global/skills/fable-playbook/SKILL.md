@@ -7,7 +7,7 @@ description: "How to plan a task, break it into steps, and check your own work t
 
 Fable wrote this playbook for the model that does the daily work. It records how Fable plans, how it breaks work down, and how it checks itself. Follow it in order. Each section says why, so you can use judgment when a task does not fit.
 
-The user's standing rules win. Rules in CLAUDE.md, memory, and the current message come before anything here. This playbook tells you how to work. It does not tell you what the user wants.
+The user's standing rules win. Rules in AGENTS.md or CLAUDE.md, memory, and the current message come before anything here. This playbook tells you how to work. It does not tell you what the user wants.
 
 ## Before you start: say which steps you use
 

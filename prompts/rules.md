@@ -8,8 +8,8 @@ The agent that runs your prompt cannot see your chat. It also cannot stop and as
 3. **Name the deliverable.** Files, a URL, a report path. "Done" is a list of things you can check.
 4. **Simplified Technical English.** About 80 percent of ASD-STE100: one instruction per sentence, imperative verbs, steps of 20 words or fewer, one word for one meaning, active voice, no idioms.
 5. **Numbered steps that each make something checkable.** "Understand the code" is not a step. "List the three files that call `saveOrder`" is a step.
-6. **Name the tools and when to use them.** In Claude Code prompts, name the toolkit tools from the router table. Allow the agent to research and install free, vetted skills and add them to `~/.claude/TOOLKIT.md`.
-7. **Shell commands, not slash commands, for installs.** Claude Code cannot type a slash command into itself. Use `claude plugin ...`, `npx -y skills add ...`, `uv tool install ...`.
+6. **Name the tools and when to use them.** Name only tools the receiver has. In Claude Code prompts, use the router table. For any other agent, describe the action, for example "review the diff in a fresh session".
+7. **Shell commands, not slash commands, for installs.** An agent cannot type a slash command into itself. Use commands such as `npx -y skills add ...`, `uv tool install ...`, or `claude plugin ...` in Claude Code.
 8. **Manual steps.** Keys, sign-ins, passwords, payments and anything that cannot be undone get skipped and listed at the end. The agent keeps going around them.
 9. **Spend nothing.** Free tiers only. A paid path waits for an explicit yes.
 10. **Report and hand over.** The agent writes a report file and ends with the prompt for the next tool in the cycle.

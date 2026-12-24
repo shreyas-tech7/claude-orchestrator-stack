@@ -7,7 +7,7 @@ A workspace for business automations. Each automation is a skill in `.claude/ski
 New. No skills yet beyond the template. Fill the slots in `docs/SKILL_SLOTS.md` one at a time.
 
 ## Stack
-Python 3.11+ for scripts (standard library first), Claude Code skills, `.env` for config. Optional: n8n and Cloudflare Tunnel on an always-on machine for webhooks.
+Python 3.11+ for scripts (standard library first), `SKILL.md` skills, `.env` for config. Optional: n8n and Cloudflare Tunnel on an always-on machine for webhooks.
 
 ## Commands
 - Test the shared scripts: `python3 -m unittest discover -s execution -p "test_*.py"`

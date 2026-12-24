@@ -14,9 +14,9 @@ Better, not bigger. Ambition raises the outcome, the standard or the set of meth
 2. Name the goal behind the goal in one line. Ask yourself what the person will do with the result.
 3. Pick the one or two directions that fit:
    - **Altitude.** Aim at the outcome, not the literal task. Example: not "fix this crash" but "make this flow crash-free, and prove it with a test that fails today".
-   - **Depth.** Answer four questions. (1) What would a top professional in this field do here that the task does not ask for? (2) What raw material would they start from, instead of something already digested? (3) Which methods and tools would they use? (4) What, other than the user or Claude, would show the result is right?
+   - **Depth.** Answer four questions. (1) What would a top professional in this field do here that the task does not ask for? (2) What raw material would they start from, instead of something already digested? (3) Which methods and tools would they use? (4) What, other than the user or the agent, would show the result is right?
    - **Range.** Name one or two other fields that would see the task differently, and what their experts actually do.
-4. Set one hard, specific target and one outside check. The check is never Claude's opinion. Use a test, a benchmark, real data, a scanner, a measurement or a third-party tool.
+4. Set one hard, specific target and one outside check. The check is never the agent's own opinion. Use a test, a benchmark, real data, a scanner, a measurement or a third-party tool.
 5. Write the rewritten prompt. It states the goal, the target, the method, the check and what counts as a pass. It follows the prompt rules: no questions, a named deliverable, manual steps for keys and sign-ins.
 6. Unless the task said "rewrite only:", do the work at the new level. Report against the check honestly, pass or fail.
 
