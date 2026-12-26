@@ -30,7 +30,7 @@ Both are safe to run twice, keep the files you changed, and have a dry-run mode.
 
 ## Quick start: any agent
 
-You need git and Python 3.9 or newer. Name each agent you use.
+You need git, Python 3.9 or newer, and an existing project folder. Create the folder first if it does not exist. Name each agent you use.
 
 ```bash
 git clone https://github.com/shreyas-tech7/claude-orchestrator-stack.git ~/claude-orchestrator-stack
@@ -38,6 +38,44 @@ cd ~/claude-orchestrator-stack
 python3 scripts/adopt.py ~/my-project --agent codex --skills --dry-run   # see the plan, change nothing
 python3 scripts/adopt.py ~/my-project --agent codex --skills             # write the files
 ```
+
+The dry run prints one line per file it would write. Real output on an empty project:
+
+```text
+would write AGENTS.md
+would write docs/agent-framework/README.md
+would write docs/agent-framework/automation-ladder.md
+would write docs/agent-framework/decision-tree.md
+would write docs/agent-framework/memory.md
+would write docs/agent-framework/quality-bar.md
+would write docs/agent-framework/roles.md
+would write docs/agent-framework/templates/DECISIONS.md
+would write docs/agent-framework/templates/EVAL.md
+would write docs/agent-framework/templates/EVIDENCE-GATE.md
+would write docs/agent-framework/templates/FOOTGUNS.md
+would write docs/agent-framework/templates/GOAL.md
+would write docs/agent-framework/templates/ROLE-BRIEF.md
+would write docs/agent-framework/templates/SOP.md
+would write docs/agent-framework/working-rules.md
+would write DECISIONS.md
+would write FOOTGUNS.md
+would write PROJECT_CONTEXT.md
+would write .agents/skills/ambition/SKILL.md
+would write .agents/skills/autoresearch-loop/SKILL.md
+would write .agents/skills/cinematic-site-builder/SKILL.md
+would write .agents/skills/content-repurposer/SKILL.md
+would write .agents/skills/fable-playbook/SKILL.md
+would write .agents/skills/handover/SKILL.md
+would write .agents/skills/invoice-extractor/SKILL.md
+would write .agents/skills/meeting-notes/SKILL.md
+would write .agents/skills/notes/SKILL.md
+would write .agents/skills/project-init/SKILL.md
+would write .agents/skills/prompt-builder/SKILL.md
+would write .agents/skills/vibe-security-check/SKILL.md
+note: fill in PROJECT_CONTEXT.md, or ask your agent to
+```
+
+Run the same command a second time and it prints `Already up to date.`
 
 On Windows, use `python` or `py` in place of `python3`. Then open your agent in the project and say: "Read AGENTS.md, then use the project-init skill."
 
@@ -65,6 +103,13 @@ cd "$HOME\claude-orchestrator-stack"
 powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -DryRun
 powershell -ExecutionPolicy Bypass -File .\install\install.ps1
 powershell -ExecutionPolicy Bypass -File .\install\verify.ps1
+```
+
+The dry run prints one plan line for each item. The last two lines on an empty machine are:
+
+```text
+== Dry run finished
+  Nothing changed. Run again without --dry-run to install.
 ```
 
 Want everything? Add `--profile full` (or `-Profile full` on Windows).
@@ -164,7 +209,7 @@ RUNBOOK.md              how to run the checks, release and roll back
 ## Safety and cost
 
 - `adopt.py` writes only new files, its own marked block in `AGENTS.md`, and a one-line pointer for the tools that need it.
-- The installer never deletes your files. It owns only the text between the router markers, it skips anything you changed unless you pass `--force`, and it backs up before every change to `~/.claude/backups/`.
+- The installer owns only the text between the router markers, it skips anything you changed unless you pass `--force`, and it backs up to `~/.claude/backups/` before every change it makes.
 - The framework is free. Your agent may need a plan or an API account. Claude Code needs a paid Claude plan or an API account. Every other tool the installer adds is free, and paid paths stay off until you say yes.
 - Third-party tools keep their own licenses. See [resources/repos.md](resources/repos.md). Read [docs/09-security.md](docs/09-security.md) before you add tools of your own.
 

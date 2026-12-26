@@ -28,11 +28,11 @@ want() { # optional item: report only
 }
 full_need() { if [ "$PROFILE" = "full" ]; then need "$@"; else want "$@"; fi; }
 # The check functions below run through need/want/full_need ("$@"), which shellcheck cannot see.
-# shellcheck disable=SC2329
+# shellcheck disable=SC2317,SC2329
 has_plugin() { printf '%s' "$PLUGINS_JSON" | grep -Eq "\"id\": *\"$1@"; }
-# shellcheck disable=SC2329
+# shellcheck disable=SC2317,SC2329
 mcp_has() { printf '%s' "$MCP_LIST" | grep -q "$1"; }
-# shellcheck disable=SC2329
+# shellcheck disable=SC2317,SC2329
 router_ok() {
   grep -Eq '^<!-- *TOOLKIT-ROUTER[: ]*START' "$CLAUDE_DIR/CLAUDE.md" &&
     grep -Eq '^<!-- *TOOLKIT-ROUTER[: ]*END' "$CLAUDE_DIR/CLAUDE.md"
