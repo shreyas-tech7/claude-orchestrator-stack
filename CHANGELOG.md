@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- README: add real dry-run output to both Quick Start sections, and say that the project folder must exist.
+- README and SECURITY: state the installer backup rule in exact words.
+- `install/verify.sh`: silence the shellcheck SC2317 false positive so the documented shell lint command passes.
+
 ## 1.1.0 (2026-12-24)
 - Add `framework/`: principles, roles, decision tree, working rules, quality bar, automation ladder, memory and seven templates. It works with any agent.
 - Add `scripts/adopt.py` with tests. It adds the framework to a project for Codex, Cursor, Copilot, Gemini CLI, OpenCode, Devin Desktop, Cline, Aider, Claude Code and others.
